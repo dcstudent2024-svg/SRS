@@ -1,82 +1,110 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // ১. কার্ডে ক্লিক করলে 'NOT FOUND' টগল করা
-    const cards = document.querySelectorAll(".image-card, .social-card");
+(function () {
+    function toggleCardState(card) {
+        const cards = document.querySelectorAll(".image-card, .social-card");
+        const isLinkCard = ["facebook", "instagram", "whatsapp"].includes(
+            (card.dataset.social || "").toLowerCase()
+        );
+        const activeClass = isLinkCard ? "active-link" : "selected";
+        const willActivate = !card.classList.contains(activeClass);
 
-    cards.forEach((card) => {
-        card.addEventListener("click", () => {
-            cards.forEach((otherCard) => {
-                if (otherCard !== card) {
-                    otherCard.classList.remove("selected");
-                }
-            });
-            card.classList.toggle("selected");
+        cards.forEach((other) => {
+            other.classList.remove("selected", "active-link");
         });
+
+        if (willActivate) {
+            card.classList.add(activeClass);
+        }
+    }
+
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("a")) {
+            return;
+        }
+
+        const clickedCard = e.target.closest(".image-card, .social-card");
+        if (clickedCard) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCardState(clickedCard);
+            return;
+        }
+
+        document
+            .querySelectorAll(".image-card, .social-card")
+            .forEach((card) => card.classList.remove("selected", "active-link"));
     });
 
-    // ২. যতবার সেকশনে যাবে, ততবার অ্যানিমেশন রিসেট হয়ে নতুন করে চলবে
+    // সেকশন অ্যানিমেশন
     const sections = document.querySelectorAll("#about, #academics, #others, #social");
-
-    sections.forEach((sec) => {
-        sec.classList.add("repeat-slide-section");
-    });
+    sections.forEach((sec) => sec.classList.add("repeat-slide-section"));
 
     function playRepeatAnimation(sec) {
-        if (!sec || !sec.classList.contains("repeat-slide-section")) return;
-
+        if (!sec) return;
         sec.classList.remove("is-animating");
-        void sec.offsetWidth; // অ্যানিমেশন রিসেট করার জন্য রিফ্লো
+        void sec.offsetWidth;
         requestAnimationFrame(() => {
             sec.classList.add("is-animating");
         });
     }
 
-    function resetSectionAnimation(sec) {
-        if (!sec || !sec.classList.contains("repeat-slide-section")) return;
-        sec.classList.remove("is-animating");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        playRepeatAnimation(entry.target);
+                    } else {
+                        entry.target.classList.remove("is-animating");
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+    } else {
+        sections.forEach((sec) => sec.classList.add("is-animating"));
     }
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    playRepeatAnimation(entry.target);
-                } else {
-                    // সেকশন স্ক্রিন থেকে বেরিয়ে গেলে রিসেট হবে, যাতে পরের বার গেলে আবার চলে
-                    resetSectionAnimation(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12,
-        }
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-
-    // ৩. ন্যাভবার বা বাটনে ক্লিক করলে স্মুথ স্ক্রল + ওই সেকশনের অ্যানিমেশন চালু
-    const navLinks = document.querySelectorAll('a[href^="#"]');
-
-    navLinks.forEach((link) => {
+    // ন্যাভবার স্ক্রল (মাঝ বরাবর)
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
         link.addEventListener("click", (e) => {
-            const targetId = link.getAttribute("href");
-            if (!targetId || targetId === "#") return;
+            const href = link.getAttribute("href");
+            if (!href || href === "#") return;
 
-            const targetEl = document.querySelector(targetId);
+            const targetEl = document.querySelector(href);
             if (!targetEl) return;
 
             e.preventDefault();
 
-            targetEl.scrollIntoView({
+            const animationTarget = targetEl.classList.contains("repeat-slide-section")
+                ? targetEl
+                : targetEl.closest(".repeat-slide-section");
+
+            if (animationTarget) {
+                animationTarget.classList.remove("is-animating");
+                animationTarget.style.opacity = "1";
+                animationTarget.style.transform = "translateY(0)";
+            }
+
+            const headerHeight = document.querySelector("header")?.offsetHeight || 54;
+            const rect = targetEl.getBoundingClientRect();
+            const targetTop = rect.top + window.scrollY;
+            const availableViewport = window.innerHeight - headerHeight;
+            const centeredScrollY =
+                targetTop - headerHeight - Math.max(0, (availableViewport - rect.height) / 2);
+
+            window.scrollTo({
+                top: Math.max(0, centeredScrollY),
                 behavior: "smooth",
-                block: "start",
             });
 
-            if (targetEl.classList.contains("repeat-slide-section")) {
-                resetSectionAnimation(targetEl);
+            if (animationTarget) {
                 setTimeout(() => {
-                    playRepeatAnimation(targetEl);
-                }, 240);
+                    animationTarget.style.opacity = "";
+                    animationTarget.style.transform = "";
+                    playRepeatAnimation(animationTarget);
+                }, 120);
             }
         });
     });
-});
+})();

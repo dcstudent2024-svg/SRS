@@ -1,5 +1,5 @@
 /* =========================
-   GLOBAL
+   GLOBAL & VARIABLES
 ========================= */
 
 *,
@@ -22,7 +22,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 54px;
 }
 
 body {
@@ -37,12 +37,12 @@ a {
 }
 
 section {
-    scroll-margin-top: 90px;
+    scroll-margin-top: 54px;
 }
 
 
 /* =========================
-   NAVIGATION
+   NAVIGATION & LOGO
 ========================= */
 
 header {
@@ -51,30 +51,35 @@ header {
     z-index: 100;
     background: rgba(8, 8, 8, 0.94);
     backdrop-filter: blur(12px);
+    height: auto;
+    min-height: 0;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 23px 8%;
+    padding: 8px 8%;
+    min-height: 54px;
+    height: auto;
     border-bottom: 1px solid #202020;
 }
 
 .logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    font-size: 32px;
-    font-weight: bold;
-    color: white;
+    flex-shrink: 0;
 }
 
 .logo img {
-    width: 85px;
-    height: 55px;
+    width: 125px;
+    height: 40px;
+    transform: none;
     object-fit: contain;
-    filter: invert(1);
-    mix-blend-mode: screen;
+    display: block;
+    opacity: 1;
+    filter: none;
+    mix-blend-mode: normal;
 }
 
 .logo span,
@@ -90,7 +95,7 @@ header {
 
 .navbar ul a {
     position: relative;
-    color: white;
+    color: var(--white);
     font-size: 14px;
     transition: color 0.35s ease;
 }
@@ -116,7 +121,7 @@ header {
 
 
 /* =========================
-   HOME
+   LEGACY HERO & MYSTERY PERSON
 ========================= */
 
 .hero {
@@ -175,11 +180,6 @@ header {
         transform: translateX(0px);
     }
 }
-
-
-/* =========================
-   MYSTERY PERSON
-========================= */
 
 .mystery-person {
     --person-scale: 1;
@@ -281,7 +281,6 @@ header {
     50% { transform: rotate(16deg); }
 }
 
-/* ১. আগে বৃত্তটা (person-head) আসবে, ভেতরের '?' তখনো পপ-আপ হবে না */
 .person-head {
     position: absolute;
     z-index: 4;
@@ -295,14 +294,12 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-family: Arial, sans-serif;
     font-size: 54px;
     font-weight: 800;
     line-height: 1;
     color: transparent;
     box-shadow: 0 0 25px rgba(182, 255, 101, 0.22);
-
     opacity: 0;
     animation:
         circleFirstAppear 0.5s var(--smooth) 3.85s forwards,
@@ -352,7 +349,6 @@ header {
     }
 }
 
-/* ২. বৃত্ত আসার পর '?' চিহ্নটি 'Who' ও 'Am'-এর ওপর দিয়ে ঘুরে এসে বৃত্তের ওপর নামবে */
 .who-am::after {
     content: "?";
     position: absolute;
@@ -462,11 +458,6 @@ header {
     z-index: 2;
 }
 
-
-/* =========================
-   HOME CAPTION
-========================= */
-
 .hero-caption {
     color: var(--gray);
     font-size: 11px;
@@ -490,19 +481,134 @@ header {
 }
 
 
+/* ==================================
+   SRS - MINIMAL ACADEMIC HOMEPAGE
+================================== */
+
+.hero-new {
+    min-height: calc(100vh - 54px);
+    padding: 45px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #171713;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent;
+    border: 2px solid rgba(182, 255, 101, 0.25);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    display: block;
+}
+
+.hero-content {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+}
+
+.hero-content h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700;
+    color: #eeeee5;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+}
+
+.hero-designation {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #b9b9ae;
+    margin: 0 0 8px;
+}
+
+.hero-university {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #c5a0ad;
+    line-height: 1.65;
+    margin: 0 0 16px;
+}
+
+.hero-description {
+    max-width: 680px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #b5b5aa;
+    margin: 0;
+}
+
+.hero-content .about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    width: fit-content;
+}
+
+
 /* =========================
    ABOUT & SECTIONS
 ========================= */
 
 .about-section {
-    min-height: 350px;
-    padding: 95px 8%;
+    min-height: 100vh;
+    padding: 80px 9%;
     text-align: center;
     border-top: 1px solid #202020;
 }
 
+.about-empty {
+    width: 100%;
+    min-height: 70vh;
+}
+
 .content-section {
-    padding: 95px 8%;
+    min-height: calc(100vh - 54px);
+    padding: 55px 8% 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     text-align: center;
     border-top: 1px solid #202020;
 }
@@ -517,8 +623,7 @@ header {
 }
 
 .about-btn {
-    transition: transform 0.6s var(--smooth),
-                box-shadow 0.6s ease;
+    transition: transform 0.6s var(--smooth), box-shadow 0.6s ease;
 }
 
 .about-btn:hover {
@@ -526,19 +631,15 @@ header {
     box-shadow: 0 12px 30px rgba(182, 255, 101, 0.22);
 }
 
-.about-empty {
-    min-height: 170px;
-}
-
 .section-title {
-    margin-bottom: 55px;
+    margin-bottom: 42px;
 }
 
 .section-title p {
     color: var(--green);
     font-size: 11px;
     letter-spacing: 4px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .section-title h2 {
@@ -547,101 +648,79 @@ header {
 
 
 /* =========================
-   PILL BOX BADGE
+   ABOUT PAGE 2 (NO BOX)
 ========================= */
 
-.pill-box-title {
-    display: inline-flex;
+.about-plain-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 50px;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 28px;
-    background: var(--green);
-    color: #080808;
-    border-radius: 999px;
-    font-size: 16px;
+    text-align: left;
+}
+
+.about-photo-box {
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(182, 255, 101, 0.25);
+    background: transparent;
+}
+
+.about-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.about-text-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-text-box p {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: #d8d8ce;
+    margin: 0;
+}
+
+.about-text-box .about-tagline {
+    margin-top: 6px;
+    color: var(--green);
     font-weight: 700;
+    font-style: italic;
     letter-spacing: 0.4px;
-    box-shadow: 0 0 22px rgba(182, 255, 101, 0.25);
-    transition:
-        transform 0.35s var(--smooth),
-        box-shadow 0.35s ease,
-        background-color 0.35s ease;
-    cursor: pointer;
 }
 
-.pill-box-title:hover {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 10px 28px rgba(182, 255, 101, 0.42);
-}
-
-.pill-box-title span {
-    color: #080808;
-}
-
-
-/* =========================
-   REPEATABLE TOP-SLIDE FOR ALL SECTIONS
-========================= */
-
-@keyframes othersTopSlide {
-    0% {
-        opacity: 0;
-        transform: translateY(-75px);
+@media (max-width: 850px) {
+    .about-plain-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
     }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
+
+    .about-photo-box {
+        max-width: 240px;
+        margin: 0 auto;
     }
-}
 
-@keyframes othersHeadingSlide {
-    0% {
-        opacity: 0;
-        transform: translateY(-40px);
+    .about-text-box {
+        text-align: left;
     }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
+
+    .about-text-box .about-tagline {
+        text-align: center;
     }
-}
-
-.repeat-slide-section {
-    opacity: 0;
-    transform: translateY(-75px);
-    will-change: transform, opacity;
-}
-
-.repeat-slide-section .section-title,
-.repeat-slide-section .section-title p,
-.repeat-slide-section .section-title h2,
-.repeat-slide-section .pill-box-title,
-.repeat-slide-section .about-btn {
-    opacity: 0;
-    transform: translateY(-40px);
-    will-change: transform, opacity;
-}
-
-.repeat-slide-section.is-animating {
-    animation: othersTopSlide 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.repeat-slide-section.is-animating .section-title,
-.repeat-slide-section.is-animating .section-title p,
-.repeat-slide-section.is-animating .section-title h2,
-.repeat-slide-section.is-animating .pill-box-title,
-.repeat-slide-section.is-animating .about-btn {
-    animation: othersHeadingSlide 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.repeat-slide-section.is-animating .section-title p {
-    animation-delay: 0.08s;
-}
-
-.repeat-slide-section.is-animating .section-title h2,
-.repeat-slide-section.is-animating .pill-box-title,
-.repeat-slide-section.is-animating .about-btn {
-    animation-delay: 0.2s;
 }
 
 
@@ -654,17 +733,13 @@ header {
     gap: 25px;
     max-width: 1150px;
     margin: auto;
-}
-
-.academic-grid,
-.other-grid,
-.social-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 1150px;
+    width: 100%;
 }
 
 .academic-grid,
 .other-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1150px;
     column-gap: 35px;
     row-gap: 45px;
 }
@@ -727,7 +802,7 @@ header {
     left: 0;
     width: 100%;
     text-align: center;
-    color: white;
+    color: var(--white);
     font-size: 17px;
     font-weight: bold;
     letter-spacing: 2.5px;
@@ -760,7 +835,8 @@ header {
 }
 
 .image-card.selected,
-.social-card.selected {
+.social-card.selected,
+.social-card.active-link {
     border-color: var(--green);
 }
 
@@ -778,31 +854,38 @@ header {
 
 
 /* =========================
-   SOCIAL MEDIA
+   SOCIAL MEDIA (SAME GRID AS OTHERS)
 ========================= */
 
 .social-grid {
-    column-gap: 45px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1150px;
+    column-gap: 35px;
     row-gap: 45px;
+    margin: auto;
+    width: 100%;
 }
 
 .social-card {
     --social-scale: 1;
     --icon-scale: 1;
-    min-height: 190px;
+    height: 235px;
+    width: 100%;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 18px;
-    border: 1px solid #303030;
-    border-radius: 16px;
+    border: 1px solid #333;
+    border-radius: 20px;
     background: #101010;
-    color: white;
+    color: var(--white);
     cursor: pointer;
     overflow: hidden;
-    animation: socialCardFloat 6.5s ease-in-out infinite;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    animation: socialCardFloat 6s ease-in-out infinite;
     transition:
         --social-scale 0.45s var(--smooth),
         box-shadow 0.5s ease,
@@ -811,9 +894,9 @@ header {
 }
 
 .social-card:nth-child(1) { animation-delay: 0s; }
-.social-card:nth-child(2) { animation-delay: 1.2s; }
-.social-card:nth-child(3) { animation-delay: 2.4s; }
-.social-card:nth-child(4) { animation-delay: 3.6s; }
+.social-card:nth-child(2) { animation-delay: 1.1s; }
+.social-card:nth-child(3) { animation-delay: 2.2s; }
+.social-card:nth-child(4) { animation-delay: 3.3s; }
 
 @keyframes socialCardFloat {
     0%, 100% {
@@ -821,15 +904,15 @@ header {
     }
 
     50% {
-        transform: translateY(-7px) scale(var(--social-scale));
+        transform: translateY(-9px) scale(var(--social-scale));
     }
 }
 
 .social-card:hover {
-    --social-scale: 1.04;
+    --social-scale: 1.05;
     --icon-scale: 1.18;
-    border-color: var(--green);
-    box-shadow: 0 18px 40px rgba(182, 255, 101, 0.16);
+    border-color: rgba(182, 255, 101, 0.65);
+    box-shadow: 0 18px 38px rgba(182, 255, 101, 0.14);
     z-index: 5;
 }
 
@@ -853,14 +936,52 @@ header {
 }
 
 .social-card span {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: bold;
+    letter-spacing: 2.5px;
     transition: transform 0.4s var(--smooth), color 0.4s ease;
 }
 
 .social-card:hover span {
     color: var(--green);
-    transform: scale(1.06);
+    transform: scale(1.05);
+}
+
+.social-link-box {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 8, 8, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 8;
+    pointer-events: auto;
+}
+
+.social-card.active-link .social-link-box {
+    display: flex;
+    animation: revealMessage 0.45s var(--smooth) both;
+}
+
+.social-link-box a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--green);
+    color: #080808;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 999px;
+    pointer-events: auto;
+    transition: transform 0.3s var(--smooth), box-shadow 0.3s ease;
+}
+
+.social-link-box a:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(182, 255, 101, 0.35);
 }
 
 
@@ -889,13 +1010,42 @@ footer {
         column-gap: 25px;
         row-gap: 35px;
     }
+
+    .about-card-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 20px;
+        gap: 28px;
+    }
+
+    .about-photo-box {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .about-text-box {
+        text-align: left;
+    }
+
+    .about-text-box .about-tagline {
+        text-align: center;
+    }
 }
 
 @media (max-width: 700px) {
     .navbar {
         flex-direction: column;
-        gap: 20px;
-        padding: 20px 4%;
+        gap: 16px;
+        padding: 18px 4%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .logo img {
+        width: 82px;
+        height: 58px;
     }
 
     .navbar ul {
@@ -933,53 +1083,24 @@ footer {
         top: 90px;
     }
 
-    @keyframes questionAroundWhoAmToHead {
-        0% {
-            opacity: 0;
-            transform: translate(-155px, 15px) rotate(-20deg) scale(0.8);
-        }
-        15% {
-            opacity: 1;
-            transform: translate(-140px, -65px) rotate(-10deg) scale(1);
-        }
-        38% {
-            opacity: 1;
-            transform: translate(-45px, -95px) rotate(10deg) scale(1.05);
-        }
-        60% {
-            opacity: 1;
-            transform: translate(115px, -65px) rotate(18deg) scale(1);
-        }
-        80% {
-            opacity: 1;
-            transform: translate(120px, 35px) rotate(-8deg) scale(0.95);
-        }
-        93% {
-            opacity: 1;
-            transform: translate(-50%, -22px) rotate(0deg) scale(0.95);
-        }
-        100% {
-            opacity: 0;
-            transform: translate(-50%, -22px) rotate(0deg) scale(0.9);
-        }
-    }
-
     .hero-caption {
         font-size: 8px;
         letter-spacing: 2px;
     }
 
     .content-section {
-        padding: 75px 5%;
+        padding: 65px 5%;
     }
 
     .academic-grid,
-    .other-grid {
+    .other-grid,
+    .social-grid {
         column-gap: 18px;
         row-gap: 30px;
     }
 
-    .image-card {
+    .image-card,
+    .social-card {
         height: 185px;
     }
 
@@ -989,21 +1110,105 @@ footer {
     }
 }
 
-@media (max-width: 500px) {
-    .academic-grid,
-    .other-grid,
-    .social-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 650px) {
+    .hero-new {
+        min-height: auto;
+        padding: 65px 7%;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 28px;
+    }
+
+    .hero-image {
+        grid-column: 1;
+        grid-row: 1;
+        width: 190px;
+        height: 190px;
+        margin: 0 auto;
+    }
+
+    .hero-content {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(24px, 6.2vw, 32px);
+        white-space: normal;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 651px) {
+    .hero-new {
+        min-height: calc(100vh - 54px);
+        padding: 50px 7%;
+    }
+
+    .hero-container {
+        max-width: 1280px;
+        min-height: 540px;
+        grid-template-columns: 330px minmax(0, 1fr);
+        gap: 65px;
+    }
+
+    .hero-image {
+        grid-column: 1;
+        grid-row: 1;
+        width: 330px;
+        height: 330px;
+    }
+
+    .hero-content {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 3vw, 46px);
+        margin-bottom: 16px;
+        white-space: nowrap;
+    }
+
+    .hero-designation {
+        font-size: 23px;
+        margin-bottom: 10px;
+    }
+
+    .hero-university {
+        font-size: 19px;
+        line-height: 1.75;
+        margin-bottom: 18px;
+    }
+
+    .hero-description {
+        font-size: 17.5px;
+        line-height: 1.8;
+        max-width: 720px;
     }
 }
 
 @media (max-width: 380px) {
     .academic-grid,
-    .other-grid {
+    .other-grid,
+    .social-grid {
         grid-template-columns: 1fr;
     }
 
-    .image-card {
+    .image-card,
+    .social-card {
         height: 210px;
     }
 }
